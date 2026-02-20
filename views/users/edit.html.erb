@@ -1,0 +1,31 @@
+<!-- Sets the page title for the layout -->
+<% content_for :title, "Editing user" %>
+
+<!-- Main heading -->
+<h1>Editing user</h1>
+
+<!-- Subheading container with padding -->
+<div style="padding-top: 10px;"> 
+
+  <!-- Conditional subheading depending on user role -->
+  <% if logged_in? && is_administrator? %> 
+    <h3>Update User Details</h3> <!-- Admins see this -->
+  <% else %> 
+    <h3>Update Your Details</h3> <!-- Standard users see this -->
+  <% end %> 
+</div> 
+
+<!-- Renders the user form partial, passing in @user -->
+<%= render "form", user: @user %> 
+
+<!-- Admin-only links for navigation -->
+<% if logged_in? && is_administrator? %> 
+  <div style="padding-top: 10px;"> 
+    <div>
+      <!-- Link to show the individual user -->
+      <%= link_to "Show this user", @user %> | 
+      <!-- Link to go back to the users index page -->
+      <%= link_to "Back to users", users_path %> 
+    </div> 
+  </div> 
+<% end %> 

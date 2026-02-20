@@ -1,0 +1,77 @@
+<nav class="navbar navbar-expand-lg shadow-sm" style="background: linear-gradient(90deg, #4e54c8, #8f94fb);">
+  <div class="container-fluid">
+    
+    <!-- App Name / Brand -->
+    <a class="navbar-brand text-white fw-bold fs-3" href="<%= root_path %>">
+      My Quote
+    </a>
+
+    <!-- Hamburger for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" 
+      aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+
+        <!-- Main Links -->
+        <li class="nav-item">
+          <%= link_to "Home", root_path, class:"nav-link text-white fw-semibold mx-2" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Search", search_path, class:"nav-link text-white fw-semibold mx-2" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "About Us", about_us_path, class:"nav-link text-white fw-semibold mx-2" %>
+        </li>
+
+        <!-- Sign Up / Sign In -->
+        <% unless logged_in? %>
+          <li class="nav-item">
+            <%= link_to 'Sign Up', new_user_path, class:"nav-link text-white btn btn-outline-light mx-1 px-3 rounded-pill" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to 'Sign In', login_path, class:"nav-link text-white btn btn-light text-primary mx-1 px-3 rounded-pill" %>
+          </li>
+        <% end %>
+
+        <!-- Sign Out -->
+        <% if logged_in? %>
+          <li class="nav-item">
+            <%= button_to "Sign Out", logout_path, method: :delete, class:"btn btn-outline-light nav-link mx-1 px-3 rounded-pill" %>
+          </li>
+        <% end %>
+
+        <!-- User Dropdown -->
+        <% if logged_in? && !is_administrator? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              My Profile
+            </a>
+            <ul class="dropdown-menu rounded-3 shadow-lg">
+              <%= link_to "My Account", userhome_path, class: "dropdown-item" %>
+              <%= link_to "My Quotes", my_quotes_path, class: "dropdown-item" %>
+              <li><hr class="dropdown-divider"></li>
+              <%= link_to "Add New Quote", new_quote_path, class: "dropdown-item" %>
+            </ul>
+          </li>
+        <% end %>
+
+        <!-- Admin Dropdown -->
+        <% if logged_in? && is_administrator? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white fw-semibold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Admin
+            </a>
+            <ul class="dropdown-menu rounded-3 shadow-lg">
+              <%= link_to "Admin Home", admin_path, class:"dropdown-item" %>
+              <%= link_to "Manage Users", users_path, class:"dropdown-item" %>
+            </ul>
+          </li>
+        <% end %>
+
+      </ul>
+    </div>
+  </div>
+</nav>

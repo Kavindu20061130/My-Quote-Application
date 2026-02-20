@@ -1,0 +1,51 @@
+<div id="<%= dom_id quote %>">
+  <!-- Display the main quote text -->
+  <p>
+    <strong>Quote:</strong>
+    <%= quote.quote_text %>
+  </p>
+
+  <!-- Display the comment only if it exists -->
+  <% if quote.comment.present? %>
+    <p>
+      <strong>Comment:</strong>
+      <%= quote.comment %>
+    </p>
+  <% end %>
+
+  <!-- Display the publication year only if it exists -->
+  <% if quote.publication_year.present? %>
+    <p>
+      <strong>Publication Year:</strong>
+      <%= quote.publication_year %>
+    </p>
+  <% end %>
+
+  <!-- Always display the user ID who created the quote -->
+  <% if current_user.present? %>
+  <p>
+    <strong>User ID:</strong>
+    <%= quote.user_id %>
+  </p>
+<% end %>
+
+  <!-- Display the philosopher's full name if associated -->
+  
+  <% if quote.philosopher.present? %>
+    <p>
+      <strong>Philosopher:</strong>
+      <%= quote.philosopher.full_name %>
+    </p>
+  <% end %>
+
+  <!-- Display associated categories, or "None" if there are no categories -->
+
+  <p>
+    <strong>Categories:</strong>
+    <% if quote.categories.any? %>
+      <%= quote.categories.map(&:name).join(", ") %>
+    <% else %>
+      None
+    <% end %>
+  </p>
+</div>

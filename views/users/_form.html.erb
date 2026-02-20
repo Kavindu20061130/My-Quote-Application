@@ -1,0 +1,87 @@
+<%= form_with(model: user) do |form| %>
+
+  <!-- Display validation errors if any exist after form submission -->
+  <% if user.errors.any? %>
+    <div style="color: red">
+      <!-- Shows the number of errors preventing save -->
+      <h2><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <ul>
+        <!-- List each error message -->
+        <% user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- First Name field -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <!-- readonly for admins to prevent editing -->
+    <%= form.text_field :first_name, placeholder: 'First Name', class: 'form-control', 
+                        readonly: (logged_in? && is_administrator?) %>
+  </div>
+
+  <!-- Last Name field -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <!-- readonly for admins to prevent editing -->
+    <%= form.text_field :last_name, placeholder: 'Last Name', class: 'form-control', 
+                        readonly: (logged_in? && is_administrator?) %>
+  </div>
+
+  <!-- Email Address field -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <!-- readonly for admins to prevent editing -->
+    <%= form.text_field :email_address, placeholder: 'Email Address', class: 'form-control', 
+                        readonly: (logged_in? && is_administrator?) %>
+  </div>
+
+  <!-- Password field -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <!-- Shows 'Password set' if a password exists; otherwise prompts to set one -->
+    <!-- readonly for admins to prevent editing -->
+    <%= form.password_field :password, 
+          placeholder: user.password_digest.present? ? 'Password set' : 'Choose a strong password', 
+          class: 'form-control', 
+          readonly: (logged_in? && is_administrator?) %>
+  </div>
+
+  <!-- Admin Role checkbox -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <% if logged_in? && is_administrator? %>
+      <!-- Admins can check/uncheck the admin role -->
+      <%= form.label :role_is_admin do %>
+        Admin Role
+        <%= form.check_box :role_is_admin %>
+      <% end %>
+    <% else %>
+      <!-- Standard users retain their current role via hidden field -->
+      <%= form.hidden_field :role_is_admin, value: user.role_is_admin %>
+    <% end %>
+  </div>
+
+  <!-- Status field -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <% if logged_in? && is_administrator? %>
+      <!-- Admins can select status from dropdown -->
+      <%= form.label :status, "User Status" %>
+      <%= form.select :status, ['Active', 'Suspended', 'Banned'], {}, class: 'form-control' %>
+    <% elsif logged_in? && !is_administrator? %>
+      <!-- Standard users keep current status via hidden field -->
+      <%= form.hidden_field :status, value: user.status %>
+    <% else %>
+      <!-- Default status for new users -->
+      <%= form.hidden_field :status, value: "Active" %>
+    <% end %>
+  </div>
+
+  <!-- Submit button -->
+  <div>
+    <!-- Show 'Update' if user is logged in, 'Submit' for new users -->
+    <% if logged_in? %>
+      <%= form.submit 'Update', class: 'btn btn-primary' %>
+    <% else %>
+      <%= form.submit 'Submit', class: 'btn btn-primary' %>
+    <% end %>
+  </div>
+
+<% end %>

@@ -1,0 +1,12 @@
+<% content_for :title, "Editing Quote" %>
+
+<h1>Editing Quote</h1>
+
+<%= render "form", quote: @quote %>
+
+<br>
+
+<div>
+  <%= link_to "Show this Quote", @quote %> |
+  <%= link_to "Back to Quotes", quotes_path %>
+</div>
